@@ -28,7 +28,7 @@ func (c *Client) CreatePool(ctx context.Context, d *PoolCreateRequestBody) error
 
 // DeletePool deletes a pool.
 func (c *Client) DeletePool(ctx context.Context, id string) error {
-	err := c.DoRequest(ctx, http.MethodDelete, fmt.Sprintf("pools/poolid=%s", url.PathEscape(id)), nil, nil)
+	err := c.DoRequest(ctx, http.MethodDelete, fmt.Sprintf("pools/?poolid=%s", url.PathEscape(id)), nil, nil)
 	if err != nil {
 		return fmt.Errorf("error deleting pool: %w", err)
 	}
